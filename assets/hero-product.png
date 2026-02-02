@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f1a"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#1677ff;stop-opacity:0.1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bgGrad)"/>
+  <circle cx="300" cy="200" r="150" fill="url(#glowGrad)"/>
+  <text x="300" y="180" font-family="Arial, sans-serif" font-size="80" fill="#00d4ff" text-anchor="middle">⚡</text>
+  <text x="300" y="260" font-family="Arial, sans-serif" font-size="32" fill="white" text-anchor="middle" font-weight="bold">ElectricShop</text>
+  <text x="300" y="300" font-family="Arial, sans-serif" font-size="16" fill="#a0aec0" text-anchor="middle">เครื่องใช้ไฟฟ้าคุณภาพสูง</text>
+</svg>

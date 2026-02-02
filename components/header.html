@@ -1,0 +1,72 @@
+<header class="header">
+    <div class="header-container">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">⚡</div>
+            <div class="logo-text">Electro<span>Power</span></div>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-link">หน้าหลัก</a>
+            <a href="products.html" class="nav-link">สินค้า</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="cart.html" class="cart-btn">
+                🛒
+                <span class="cart-count hidden">0</span>
+            </a>
+
+            <div class="user-menu" id="user-menu-logged-in" style="display: none;">
+                <button class="user-btn">
+                    <div class="user-avatar">U</div>
+                    <span class="user-name">User</span>
+                </button>
+                <div class="user-dropdown">
+                    <a href="admin.html" class="dropdown-item admin-link" style="display: none;">
+                        👤 จัดการสมาชิก
+                    </a>
+                    <div class="dropdown-divider admin-link" style="display: none;"></div>
+                    <a href="#" class="dropdown-item logout-btn danger">🚪 ออกจากระบบ</a>
+                </div>
+            </div>
+
+            <a href="login.html" class="btn btn-primary btn-sm" id="login-btn">เข้าสู่ระบบ</a>
+
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<script>
+    // Update header based on auth state
+    document.addEventListener('DOMContentLoaded', () => {
+        const updateHeader = () => {
+            const isLoggedIn = Auth.isLoggedIn();
+            const user = Auth.currentUser;
+
+            const loginBtn = document.getElementById('login-btn');
+            const userMenu = document.getElementById('user-menu-logged-in');
+
+            if (loginBtn) loginBtn.style.display = isLoggedIn ? 'none' : 'inline-flex';
+            if (userMenu) userMenu.style.display = isLoggedIn ? 'block' : 'none';
+
+            if (isLoggedIn && user) {
+                const avatar = document.querySelector('.user-avatar');
+                const name = document.querySelector('.user-name');
+                if (avatar) avatar.textContent = user.name?.charAt(0) || 'U';
+                if (name) name.textContent = user.name || 'User';
+
+                // Show admin links
+                document.querySelectorAll('.admin-link').forEach(el => {
+                    el.style.display = Auth.isAdmin() ? 'flex' : 'none';
+                });
+            }
+        };
+
+        setTimeout(updateHeader, 100);
+    });
+</script>

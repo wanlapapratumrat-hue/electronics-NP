@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ElectroPower - ร้านขายเครื่องใช้ไฟฟ้าคุณภาพ ราคาประหยัด">
+    <title>ElectroPower - เครื่องใช้ไฟฟ้าคุณภาพ</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div id="header-container"></div>
+
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-badge">⚡ ยินดีต้อนรับสู่ ElectroPower</div>
+                        <h1 class="hero-title">
+                            เครื่องใช้ไฟฟ้า<br><span>คุณภาพสูง ราคาประหยัด</span>
+                        </h1>
+                        <p class="hero-description">
+                            รวมเครื่องใช้ไฟฟ้าชั้นนำจากแบรนด์ดัง ตู้เย็น เครื่องซักผ้า แอร์ ทีวี และอื่นๆ อีกมากมาย
+                            พร้อมบริการจัดส่งและติดตั้งฟรี
+                        </p>
+                        <div class="hero-actions">
+                            <a href="products.html" class="btn btn-primary btn-lg">🛒 เลือกซื้อสินค้า</a>
+                            <a href="#categories" class="btn btn-secondary btn-lg">📦 ดูหมวดหมู่</a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <div class="hero-stat-value">1000+</div>
+                                <div class="hero-stat-label">สินค้าคุณภาพ</div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-value">50K+</div>
+                                <div class="hero-stat-label">ลูกค้าพอใจ</div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-value">24/7</div>
+                                <div class="hero-stat-label">บริการลูกค้า</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="section" id="categories">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-badge">หมวดหมู่สินค้า</span>
+                        <h2 class="section-title">เลือกประเภทสินค้าที่ต้องการ</h2>
+                        <p class="section-description">เราจัดหมวดหมู่สินค้าเพื่อให้คุณค้นหาได้ง่ายขึ้น</p>
+                    </div>
+                    <div class="categories-grid" id="categories-grid"></div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="section" style="background: var(--bg-secondary);">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-badge">สินค้าแนะนำ</span>
+                        <h2 class="section-title">สินค้ายอดนิยม</h2>
+                        <p class="section-description">สินค้าขายดีที่ลูกค้าเลือกซื้อมากที่สุด</p>
+                    </div>
+                    <div class="products-grid" id="featured-products"></div>
+                    <div class="text-center mt-8">
+                        <a href="products.html" class="btn btn-outline btn-lg">ดูสินค้าทั้งหมด →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-badge">ทำไมต้องเรา</span>
+                        <h2 class="section-title">บริการที่คุณไว้วางใจได้</h2>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🚚</div>
+                            <h3 class="feature-title">จัดส่งฟรี</h3>
+                            <p class="feature-text">สั่งซื้อครบ 1,500 บาท จัดส่งฟรีทั่วประเทศ</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔧</div>
+                            <h3 class="feature-title">ติดตั้งฟรี</h3>
+                            <p class="feature-text">บริการติดตั้งฟรีสำหรับเครื่องใช้ไฟฟ้าขนาดใหญ่</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🛡️</div>
+                            <h3 class="feature-title">รับประกันสินค้า</h3>
+                            <p class="feature-text">รับประกันสินค้า 1-3 ปี ตามประเภทสินค้า</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💳</div>
+                            <h3 class="feature-title">ผ่อน 0%</h3>
+                            <p class="feature-text">ผ่อนชำระ 0% นาน 10 เดือน กับบัตรเครดิตที่ร่วมรายการ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="footer-container"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            Products.renderCategoriesSection('categories-grid');
+            Products.renderFeatured('featured-products', 4);
+        });
+    </script>
+</body>
+
+</html>

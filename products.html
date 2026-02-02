@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="สินค้าเครื่องใช้ไฟฟ้าทั้งหมด - ElectroPower">
+    <title>สินค้าทั้งหมด - ElectroPower</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div id="header-container"></div>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div class="container">
+                    <h1 class="page-title">สินค้าทั้งหมด</h1>
+                    <p class="page-description">เลือกซื้อเครื่องใช้ไฟฟ้าคุณภาพในราคาที่คุณคุ้มค่า</p>
+                </div>
+            </div>
+
+            <section class="section">
+                <div class="container">
+                    <div class="filters-bar">
+                        <div class="filters-group" id="category-filters"></div>
+                        <select class="form-select sort-select" id="sort-select">
+                            <option value="default">เรียงตาม: แนะนำ</option>
+                            <option value="price-low">ราคา: ต่ำ - สูง</option>
+                            <option value="price-high">ราคา: สูง - ต่ำ</option>
+                            <option value="name">ชื่อสินค้า</option>
+                        </select>
+                    </div>
+
+                    <div class="products-grid" id="products-grid"></div>
+                </div>
+            </section>
+        </main>
+
+        <div id="footer-container"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            Products.init();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="สมัครสมาชิก ElectroPower">
+    <title>สมัครสมาชิก - ElectroPower</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">⚡</div>
+                        <div class="logo-text">Electro<span>Power</span></div>
+                    </a>
+                </div>
+
+                <h1 class="auth-title">สมัครสมาชิก</h1>
+                <p class="auth-subtitle">สร้างบัญชีใหม่เพื่อเริ่มช้อปปิ้ง</p>
+
+                <div class="alert alert-error auth-error" style="display: none; margin-bottom: var(--space-4);"></div>
+                <div class="alert alert-success auth-success" style="display: none; margin-bottom: var(--space-4);">
+                </div>
+
+                <form id="register-form">
+                    <div class="form-group">
+                        <label class="form-label">ชื่อ-นามสกุล *</label>
+                        <input type="text" class="form-input" id="name" placeholder="กรอกชื่อ-นามสกุล" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">อีเมล *</label>
+                        <input type="email" class="form-input" id="email" placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">เบอร์โทรศัพท์</label>
+                        <input type="tel" class="form-input" id="phone" placeholder="08X-XXX-XXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">รหัสผ่าน *</label>
+                        <input type="password" class="form-input" id="password"
+                            placeholder="รหัสผ่านอย่างน้อย 6 ตัวอักษร" minlength="6" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">ยืนยันรหัสผ่าน *</label>
+                        <input type="password" class="form-input" id="confirm-password"
+                            placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <span>ฉันยอมรับ <a href="#">ข้อกำหนดการใช้งาน</a> และ <a
+                                    href="#">นโยบายความเป็นส่วนตัว</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">สมัครสมาชิก</button>
+                </form>
+
+                <div class="auth-links">
+                    <p>มีบัญชีอยู่แล้ว? <a href="login.html">เข้าสู่ระบบ</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        Auth.init();
+        if (Auth.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            const errorEl = document.querySelector('.auth-error');
+            const successEl = document.querySelector('.auth-success');
+            errorEl.style.display = 'none';
+            successEl.style.display = 'none';
+
+            if (password !== confirmPassword) {
+                errorEl.textContent = 'รหัสผ่านไม่ตรงกัน';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            const result = Auth.register({ name, email, phone, password });
+
+            if (result.success) {
+                successEl.textContent = 'สมัครสมาชิกสำเร็จ! กำลังเข้าสู่ระบบ...';
+                successEl.style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                errorEl.textContent = result.error;
+                errorEl.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

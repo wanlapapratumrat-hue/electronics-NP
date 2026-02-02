@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ชำระเงิน - ElectroPower">
+    <title>ชำระเงิน - ElectroPower</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div id="header-container"></div>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div class="container">
+                    <h1 class="page-title">ชำระเงิน</h1>
+                    <p class="page-description">กรอกข้อมูลเพื่อดำเนินการสั่งซื้อ</p>
+                </div>
+            </div>
+
+            <section class="section">
+                <div class="container">
+                    <div class="checkout-layout">
+                        <div class="checkout-form-container">
+                            <!-- Shipping Info -->
+                            <div class="checkout-section">
+                                <h3 class="checkout-section-title">📍 ข้อมูลจัดส่ง</h3>
+                                <form id="shipping-form">
+                                    <div class="form-group">
+                                        <label class="form-label">ชื่อ-นามสกุล *</label>
+                                        <input type="text" class="form-input" id="shipping-name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">เบอร์โทรศัพท์ *</label>
+                                        <input type="tel" class="form-input" id="shipping-phone" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">ที่อยู่ *</label>
+                                        <textarea class="form-input" id="shipping-address" rows="3" required></textarea>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                                        <div class="form-group">
+                                            <label class="form-label">จังหวัด *</label>
+                                            <select class="form-select" id="shipping-province" required>
+                                                <option value="">เลือกจังหวัด</option>
+                                                <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
+                                                <option value="นนทบุรี">นนทบุรี</option>
+                                                <option value="ปทุมธานี">ปทุมธานี</option>
+                                                <option value="สมุทรปราการ">สมุทรปราการ</option>
+                                                <option value="other">อื่นๆ</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">รหัสไปรษณีย์ *</label>
+                                            <input type="text" class="form-input" id="shipping-zipcode" required>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Payment Method -->
+                            <div class="checkout-section">
+                                <h3 class="checkout-section-title">💳 วิธีการชำระเงิน</h3>
+
+                                <div class="payment-methods">
+                                    <label class="payment-method selected" data-method="card">
+                                        <input type="radio" name="payment" value="card" checked style="display:none;">
+                                        <div class="payment-method-icon">💳</div>
+                                        <div class="payment-method-info">
+                                            <div class="payment-method-name">บัตรเครดิต / บัตรเดบิต</div>
+                                            <div class="payment-method-desc">Visa, Mastercard, JCB</div>
+                                        </div>
+                                    </label>
+
+                                    <label class="payment-method" data-method="promptpay">
+                                        <input type="radio" name="payment" value="promptpay" style="display:none;">
+                                        <div class="payment-method-icon">📱</div>
+                                        <div class="payment-method-info">
+                                            <div class="payment-method-name">พร้อมเพย์ / QR Code</div>
+                                            <div class="payment-method-desc">สแกนจ่ายผ่านแอปธนาคาร</div>
+                                        </div>
+                                    </label>
+
+                                    <label class="payment-method" data-method="cod">
+                                        <input type="radio" name="payment" value="cod" style="display:none;">
+                                        <div class="payment-method-icon">💵</div>
+                                        <div class="payment-method-info">
+                                            <div class="payment-method-name">เก็บเงินปลายทาง</div>
+                                            <div class="payment-method-desc">ชำระเงินเมื่อรับสินค้า</div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <!-- Card Form -->
+                                <div id="card-form">
+                                    <div class="card-inputs">
+                                        <div class="form-group">
+                                            <label class="form-label">หมายเลขบัตร</label>
+                                            <input type="text" class="form-input" id="card-number"
+                                                placeholder="0000 0000 0000 0000" maxlength="19">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">วันหมดอายุ</label>
+                                            <input type="text" class="form-input" id="card-expiry" placeholder="MM/YY"
+                                                maxlength="5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">CVV</label>
+                                            <input type="text" class="form-input" id="card-cvv" placeholder="123"
+                                                maxlength="3">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PromptPay QR -->
+                                <div id="promptpay-form"
+                                    style="display: none; text-align: center; padding: var(--space-6);">
+                                    <div
+                                        style="background: white; padding: var(--space-4); border-radius: var(--radius-lg); display: inline-block; margin-bottom: var(--space-4);">
+                                        <div style="font-size: 120px;">📱</div>
+                                        <p style="color: #333; font-weight: bold;">PromptPay QR Code</p>
+                                    </div>
+                                    <p class="text-muted text-sm">สแกน QR Code ด้านบนเพื่อชำระเงิน</p>
+                                </div>
+
+                                <!-- COD Info -->
+                                <div id="cod-form" style="display: none;">
+                                    <div class="alert alert-info">
+                                        <span class="alert-icon">ℹ️</span>
+                                        <div class="alert-content">
+                                            <div class="alert-title">ชำระเงินปลายทาง</div>
+                                            <p class="text-sm">เตรียมเงินสดให้พร้อมเมื่อพนักงานนำส่งสินค้า</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-xl btn-block" id="place-order-btn">
+                                🔒 ยืนยันการสั่งซื้อ
+                            </button>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="order-summary">
+                            <div class="cart-summary-card">
+                                <h3 class="cart-summary-title">รายการสินค้า</h3>
+                                <div class="order-items" id="order-items"></div>
+                                <div class="divider"></div>
+                                <div class="cart-summary-row">
+                                    <span>ราคาสินค้า</span>
+                                    <span id="order-subtotal">฿0</span>
+                                </div>
+                                <div class="cart-summary-row">
+                                    <span>ค่าจัดส่ง</span>
+                                    <span id="order-shipping">฿0</span>
+                                </div>
+                                <div class="cart-summary-row total">
+                                    <span>ยอดชำระทั้งหมด</span>
+                                    <span id="order-total">฿0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Success Modal -->
+            <div class="modal-backdrop" id="success-modal">
+                <div class="modal">
+                    <div class="modal-body" style="text-align: center; padding: var(--space-10);">
+                        <div class="success-icon">✓</div>
+                        <h2 class="success-title">สั่งซื้อสำเร็จ!</h2>
+                        <p class="success-text">ขอบคุณสำหรับการสั่งซื้อ เราจะจัดส่งสินค้าให้เร็วที่สุด</p>
+                        <p class="text-sm text-muted mb-6">หมายเลขคำสั่งซื้อ: <strong id="order-number"></strong></p>
+                        <a href="index.html" class="btn btn-primary btn-lg">กลับหน้าหลัก</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="footer-container"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if cart is empty
+            if (Cart.isEmpty()) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            // Render order items
+            const items = Cart.getItems();
+            document.getElementById('order-items').innerHTML = items.map(item => `
+        <div class="order-item">
+          <div class="order-item-image">
+            <img src="${item.product.image}" alt="" onerror="this.src='images/placeholder.webp'">
+          </div>
+          <div class="order-item-info">
+            <div class="order-item-name">${item.product.name}</div>
+            <div class="order-item-qty">จำนวน: ${item.quantity}</div>
+          </div>
+          <div class="order-item-price">${formatPrice(item.subtotal)}</div>
+        </div>
+      `).join('');
+
+            // Update totals
+            document.getElementById('order-subtotal').textContent = formatPrice(Cart.getSubtotal());
+            document.getElementById('order-shipping').textContent = Cart.getShippingFee() === 0 ? 'ฟรี' : formatPrice(Cart.getShippingFee());
+            document.getElementById('order-total').textContent = formatPrice(Cart.getTotal());
+
+            // Fill user info if logged in
+            if (Auth.isLoggedIn()) {
+                document.getElementById('shipping-name').value = Auth.currentUser.name || '';
+                document.getElementById('shipping-phone').value = Auth.currentUser.phone || '';
+            }
+
+            // Payment method toggle
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.addEventListener('click', () => {
+                    document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                    el.classList.add('selected');
+                    el.querySelector('input').checked = true;
+
+                    const method = el.dataset.method;
+                    document.getElementById('card-form').style.display = method === 'card' ? 'block' : 'none';
+                    document.getElementById('promptpay-form').style.display = method === 'promptpay' ? 'block' : 'none';
+                    document.getElementById('cod-form').style.display = method === 'cod' ? 'block' : 'none';
+                });
+            });
+
+            // Card number formatting
+            document.getElementById('card-number').addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                value = value.replace(/(\d{4})/g, '$1 ').trim();
+                e.target.value = value;
+            });
+
+            // Expiry formatting
+            document.getElementById('card-expiry').addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.slice(0, 2) + '/' + value.slice(2);
+                }
+                e.target.value = value;
+            });
+
+            // Place order
+            document.getElementById('place-order-btn').addEventListener('click', () => {
+                const name = document.getElementById('shipping-name').value;
+                const phone = document.getElementById('shipping-phone').value;
+                const address = document.getElementById('shipping-address').value;
+
+                if (!name || !phone || !address) {
+                    alert('กรุณากรอกข้อมูลจัดส่งให้ครบถ้วน');
+                    return;
+                }
+
+                // Generate order number
+                const orderNumber = 'EP' + Date.now().toString().slice(-8);
+
+                // Save order
+                const orders = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEYS.ORDERS) || '[]');
+                orders.push({
+                    orderNumber,
+                    items: Cart.getItems(),
+                    total: Cart.getTotal(),
+                    shipping: { name, phone, address },
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                });
+                localStorage.setItem(CONFIG.STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+
+                // Clear cart
+                Cart.clear();
+
+                // Show success modal
+                document.getElementById('order-number').textContent = orderNumber;
+                document.getElementById('success-modal').classList.add('show');
+                document.querySelector('#success-modal .modal').classList.add('show');
+            });
+        });
+    </script>
+</body>
+
+</html>
