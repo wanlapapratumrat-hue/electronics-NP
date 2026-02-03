@@ -49,7 +49,7 @@ const PRODUCTS = [
         category: 'refrigerator',
         price: 12990,
         originalPrice: 15990,
-        image: 'images/refrigerator.svg',
+        image: 'images/refrigerator.webp',
         description: 'ตู้เย็น 2 ประตู ระบบ Inverter ประหยัดไฟเบอร์ 5 ความจุ 14 คิว',
         badge: 'ขายดี',
         stock: 15
@@ -60,7 +60,7 @@ const PRODUCTS = [
         category: 'washing',
         price: 15990,
         originalPrice: 18990,
-        image: 'images/washing-machine.svg',
+        image: 'images/washing-machine.webp',
         description: 'เครื่องซักผ้าฝาหน้า ระบบ Inverter ความจุ 10 กก. พร้อมโปรแกรมซักหลากหลาย',
         badge: 'ใหม่',
         stock: 10
@@ -71,7 +71,7 @@ const PRODUCTS = [
         category: 'ac',
         price: 18990,
         originalPrice: 22990,
-        image: 'images/air-conditioner.svg',
+        image: 'images/air-conditioner.webp',
         description: 'เครื่องปรับอากาศ Inverter 12000 BTU ประหยัดไฟ เย็นเร็ว ทำงานเงียบ',
         badge: 'ลด 17%',
         stock: 8
@@ -82,7 +82,7 @@ const PRODUCTS = [
         category: 'kitchen',
         price: 2990,
         originalPrice: 3590,
-        image: 'images/microwave.svg',
+        image: 'images/microwave.webp',
         description: 'ไมโครเวฟอุ่นอาหาร ความจุ 25 ลิตร พร้อมระบบละลายน้ำแข็งอัตโนมัติ',
         badge: null,
         stock: 20
@@ -93,7 +93,7 @@ const PRODUCTS = [
         category: 'tv',
         price: 14990,
         originalPrice: 17990,
-        image: 'images/television.svg',
+        image: 'images/television.webp',
         description: 'สมาร์ททีวี 55 นิ้ว ความละเอียด 4K UHD รองรับ Netflix, YouTube และอื่นๆ',
         badge: 'ขายดี',
         stock: 12
@@ -104,7 +104,7 @@ const PRODUCTS = [
         category: 'kitchen',
         price: 1590,
         originalPrice: 1990,
-        image: 'images/rice-cooker.svg',
+        image: 'images/rice-cooker.webp',
         description: 'หม้อหุงข้าวดิจิตอล ความจุ 1.8 ลิตร พร้อมโปรแกรมหุงข้าว 8 โปรแกรม',
         badge: null,
         stock: 25
@@ -115,7 +115,7 @@ const PRODUCTS = [
         category: 'fan',
         price: 1290,
         originalPrice: 1590,
-        image: 'images/electric-fan.svg',
+        image: 'images/electric-fan.webp',
         description: 'พัดลมตั้งพื้น 18 นิ้ว ควบคุมด้วยรีโมท 3 ระดับความแรง พร้อมตั้งเวลาปิด',
         badge: null,
         stock: 30
@@ -126,7 +126,7 @@ const PRODUCTS = [
         category: 'kitchen',
         price: 990,
         originalPrice: 1290,
-        image: 'images/blender.svg',
+        image: 'images/blender.webp',
         description: 'เครื่องปั่นอเนกประสงค์ ความจุ 1.5 ลิตร มอเตอร์แรง 600 วัตต์',
         badge: 'ลดพิเศษ',
         stock: 18
